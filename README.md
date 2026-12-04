@@ -1,98 +1,68 @@
 # Divya Nambur G – AI Portfolio
 
-A personal portfolio with an AI assistant: visitors ask questions ("What projects have you built?", "Have you used Spring Boot?") and get answers written by an LLM from the content of the site.
+**Live site: [divyanamburg.github.io](https://divyanamburg.github.io)**
 
-**How it works**
+An interactive portfolio you can talk to. Instead of scrolling through sections, visitors ask questions ("What projects have you built?", "Have you used Spring Boot?") and a small retrieval-augmented generation (RAG) assistant answers from my real experience, projects and skills.
+
+![Portfolio home page](screenshot.png)
+
+## Features
+
+- **AI assistant grounded in my content.** Answers come only from the facts on the site. The model is told to copy numbers exactly, never invent experience, and say so when something isn't covered.
+- **Rich answer cards.** Quick questions (Me, Projects, Experience, Skills, Fun, Contact) show visual cards, with an AI-written answer underneath.
+- **Graceful fallback.** If the AI is unavailable, a built-in intent router and keyword retriever still answer common questions from the same content.
+- **Model fallback.** The backend tries several Groq models in order and uses the first one the account can access.
+- **Interactive design.** WebGL fluid-simulation cursor effect, word-by-word answer reveal, light and dark themes, responsive down to phone screens, and support for "reduce motion".
+- **Shareable questions.** Links like `?query=Projects` open straight into a specific answer.
+
+## How it works
 
 ```
-Browser (GitHub Pages)                       Cloudflare Worker                 Groq
-index.html ── question + page content ──▶  worker/worker.js  ── prompt ──▶  Llama model
-   ▲          (retrieval, in the browser)    keeps API key secret,             │
-   └──────────── answer ◀─────────────────── grounding rules, limits ◀────────┘
+Browser (GitHub Pages)                         Cloudflare Worker                   Groq
+index.html ── question + retrieved context ──▶ worker/worker.js ── prompt ──▶ LLM (Llama / GPT-OSS)
+   ▲                                             • API key kept server-side          │
+   │                                             • origin allow-list                 │
+   └──────────────── grounded answer ◀────────── • input and size limits ◀──────────┘
+                                                 • grounding system prompt
 ```
 
-- **Retrieval:** the page turns its own content (projects, experience, skills, education, facts) into chunks. While the site is small, it sends all of them; once it grows past ~7,000 characters, a keyword retriever picks the most relevant chunks for each question.
-- **Generation:** the Worker adds a system prompt that only allows answers from that content, then calls Groq.
-- **Safety:** the API key lives only in the Worker. The Worker only accepts requests from your site, caps message and context size, limits answer length and tells the model to ignore prompt-injection attempts.
-- **Fallback:** if the Worker isn't set up or is down, the chat still answers with built-in responses from the page content.
+1. **Knowledge base:** the site turns its own content (projects, experience, skills, education, interests) into small text chunks.
+2. **Retrieval:** while the knowledge base is small, every chunk is sent as context. Past about 7,000 characters, a keyword retriever picks the most relevant chunks for each question.
+3. **Generation:** a Cloudflare Worker adds a strict system prompt and calls Groq. Only the Worker holds the API key; the browser never sees it.
+4. **Safety:** the Worker accepts requests only from this site, caps message count and length, limits answer length, and tells the model to ignore prompt-injection attempts.
 
-## Step 1: Put the site on GitHub Pages
+## Tech stack
 
-1. On GitHub, create a **public** repository named exactly `DivyaNamburG.github.io`.
-2. Upload everything in this folder: `index.html`, `resume.pdf`, `photo.jpg`, `memoji.png`, `og.png`, `README.md` and the `worker` folder.
-3. Go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
-4. In a minute or two the site is live at `https://divyanamburg.github.io`.
+| Layer | Tools |
+|---|---|
+| Front end | HTML, CSS, vanilla JavaScript, WebGL (GLSL shaders) |
+| AI backend | Cloudflare Workers (serverless JavaScript) |
+| LLM | Groq API (Llama 3.3 70B, with GPT-OSS and Llama 3.1 fallbacks) |
+| Hosting | GitHub Pages |
 
-The chat already works at this point, using the built-in answers.
+There's no framework or build step: the site is a single `index.html`, which keeps it fast and easy to read.
 
-## Step 2: Turn on the AI (free)
+## Repository contents
 
-1. **Get a Groq API key:** sign up at [console.groq.com](https://console.groq.com), open **API Keys**, create a key and copy it. Never paste it into `index.html` or commit it to GitHub.
-2. **Create the Worker:** sign up at [dash.cloudflare.com](https://dash.cloudflare.com), go to **Workers & Pages → Create → Create Worker**, give it a name such as `divya-portfolio-chat`, and deploy the starter.
-3. **Add the code:** click **Edit code**, replace everything with the contents of `worker/worker.js`, and click **Deploy**.
-4. **Add the key:** in the Worker, go to **Settings → Variables and Secrets → Add**, choose type **Secret**, name `GROQ_API_KEY`, paste the key, and save.
-5. **Connect the site:** copy the Worker's URL (like `https://divya-portfolio-chat.<your-name>.workers.dev`) and paste it into `chatEndpoint` in `index.html`:
+| File | Purpose |
+|---|---|
+| `index.html` | The whole site: content, layout, chat logic, retriever and fluid effect |
+| `worker/worker.js` | Cloudflare Worker that calls the LLM securely |
+| `resume.pdf` | My resume |
+| `photo.jpg`, `memoji.png` | Profile images |
+| `og.png` | Preview image for link sharing |
+| `screenshot.png` | Screenshot used in this README |
 
-   ```js
-   chatEndpoint: "https://divya-portfolio-chat.your-name.workers.dev",
-   ```
+## Run your own
 
-   Commit the change. The note under the chat changes to say answers are AI-written.
+1. **Front end:** fork this repo, edit the `SITE` object in `index.html` (between `EDIT YOUR CONTENT HERE` and `END OF CONTENT`), and turn on GitHub Pages under **Settings → Pages** (deploy from the `main` branch).
+2. **Backend:** create a Worker in Cloudflare, paste in `worker/worker.js`, and add a secret named `GROQ_API_KEY` with a key from [console.groq.com](https://console.groq.com). Optional variables are `ALLOWED_ORIGINS` (comma-separated site addresses) and `MODEL` (a Groq model to try first).
+3. **Connect them:** put the Worker URL in `chatEndpoint` inside `index.html`.
 
-**If the model is retired:** Groq occasionally retires models. If chat answers stop and the Worker logs show a "model" error, pick a current model from [console.groq.com/docs/models](https://console.groq.com/docs/models) and add a variable named `MODEL` with that ID.
+Both Groq and Cloudflare Workers have free tiers that cover a personal portfolio.
 
-**Testing locally:** the Worker only accepts requests from `https://divyanamburg.github.io`. To test from another address, add a variable `ALLOWED_ORIGINS` with both addresses separated by a comma.
+## Contact
 
-## The colorful cursor effect
-
-Moving the mouse paints soft pastel swirls using a small WebGL fluid simulation. It sleeps a few seconds after the mouse stops, and it's switched off on phones, on devices without WebGL, and for visitors who turn on "reduce motion". To tune it, edit `CFG` near the bottom of `index.html` (`OPACITY` for strength, `CURL` for swirliness, `DENSITY_DISSIPATION` for how fast colors fade).
-
-## Add or change content
-
-Everything lives in the `SITE` object in `index.html`, between `EDIT YOUR CONTENT HERE` and `END OF CONTENT`. The page and the AI both read from it, so the assistant can talk about anything you add.
-
-### Add a project
-
-Copy one block inside `projects: [ ... ]`, paste it at the top (newest first) and edit it. It shows up as a card in the chat's **Projects** carousel, and clicking the card opens the details.
-
-```js
-{
-  title: "Multi-Agent Financial Research Assistant",
-  short: "Research Agent",            // big name on the card
-  category: "AI Agents",              // small label above it
-  summary: "Agents that plan, retrieve from SEC filings and check their own answers.",
-  status: "In progress",              // optional; delete when finished
-  bullets: [
-    "Built ...",
-    "Improved answer accuracy from X% to Y% on a Z-question eval set ..."
-  ],
-  tags: ["LangGraph", "FastAPI", "Qdrant", "Agents"],   // first four appear on the card
-  repo: "https://github.com/DivyaNamburG/your-repo",
-  demo: "",
-  // gradient: "linear-gradient(165deg,#07122b 0%,#1d4ed8 100%)"   // optional custom card color
-},
-```
-
-### How the chat works
-
-- The first question or button opens the full-screen chat. Each new answer **replaces** the previous one, like the reference site.
-- **Me, Projects, Experience, Skills, Contact** ask a question for you ("What projects have you built?"), then show the matching cards. Once the AI is connected, an AI-written answer appears under the cards too.
-- **Typed questions** about a topic ("How can I reach you?", "What's your GPA?") open the matching cards. Specific questions ("Have you used Spring Boot?") get a written answer: from the AI once it's connected, and from your site content until then.
-- The **…** button shows extra questions; edit them in `moreQuestions`.
-- Clicking your small avatar at the top goes back to the home page.
-- Links like `https://divyanamburg.github.io/?query=Projects` or `?query=Do%20you%20know%20Python` open straight into the chat. Use them in emails or on LinkedIn.
-
-### Teach the assistant more about you
-
-Add true sentences to `facts`, for example what you're learning now or the kind of team you want to join. The assistant won't answer questions about anything that isn't written down.
-
-### Add your Memoji and photo
-
-- **Memoji** (home page and small avatar in the chat): upload a PNG with a transparent background, e.g. `memoji.png`, and set `avatar: "memoji.png"`.
-- **Photo** (the big picture on the "Me" card): upload e.g. `photo.jpg` and set `photo: "photo.jpg"`.
-
-Until you add them, your initials are shown.
-
-### Update the resume
-
-Replace `resume.pdf` with the new file, keeping the same name.
+- **Email:** dgovinda@mail.yu.edu
+- **LinkedIn:** [linkedin.com/in/divyanamburg](https://www.linkedin.com/in/divyanamburg/)
+- **GitHub:** [github.com/DivyaNamburG](https://github.com/DivyaNamburG)

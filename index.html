@@ -635,7 +635,7 @@ function openChat(label){
     document.body.classList.add("chatting");
     $("chatview").hidden = false; $("dock").hidden = false;
   }
-  setURL(label); fitDock();
+  fitDock();
 }
 function goHome(){
   document.body.classList.remove("chatting");
@@ -871,7 +871,7 @@ $("answer").addEventListener("click", e => {
 });
 
 /* links like yoursite/?query=Who%20are%20you open straight into the chat */
-try { const q0 = new URL(location.href).searchParams.get("query"); if (q0) { const v = Object.keys(LABEL).find(k => LABEL[k].toLowerCase() === q0.toLowerCase()); v ? openView(v) : ask(q0); } } catch (e) {}
+try { const q0 = new URL(location.href).searchParams.get("query"); if (q0) { setURL(null); const v = Object.keys(LABEL).find(k => LABEL[k].toLowerCase() === q0.toLowerCase()); v ? openView(v) : ask(q0); } } catch (e) {}
 
 /* Colorful fluid that follows the cursor: a small WebGL fluid simulation
    (advection, vorticity, pressure projection), drawn as soft pastel colors.
