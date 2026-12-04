@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divya Nambur G</title>
+<meta name="description" content="Divya Nambur G: Software Engineer and AI Engineer building LLM applications. Ask the assistant on this page about my projects and experience.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Divya Nambur G | Software Engineer | AI Engineer">
+<meta property="og:description" content="Ask my portfolio assistant about my projects, experience and skills.">
+<meta property="og:url" content="https://divyanamburg.github.io/">
+<meta property="og:image" content="https://divyanamburg.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://divyanamburg.github.io/og.png">
+<link rel="icon" href="memoji.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --surface:#FFFFFF; --ink:#0A0A0A; --muted:#6B7280; --line:#E5E7EB;
+  --ledger:#3B82F6; --ledger-soft:#F3F4F6; --on-ledger:#FFFFFF; --bubble:#F3F4F6; --ghost:#F4F4F5;
+  --i1:#0D9488; --i2:#16A34A; --i3:#DB2777; --i4:#7C3AED; --i5:#CA8A04; --i6:#EA580C;
+  --sky1:#E0ECFF; --sky2:#F8FAFC; --sky-ink:#1E3A8A; --glass:rgba(255,255,255,.62);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0A0A0A; --surface:#141414; --ink:#F5F5F5; --muted:#9CA3AF; --line:#262626;
+    --ledger:#60A5FA; --ledger-soft:#1C1C1C; --on-ledger:#0A0A0A; --bubble:#1C1C1C; --ghost:#151515;
+    --i1:#2DD4BF; --i2:#4ADE80; --i3:#F472B6; --i4:#A78BFA; --i5:#FACC15; --i6:#FB923C;
+    --sky1:#1E293B; --sky2:#0F172A; --sky-ink:#BFDBFE; --glass:rgba(20,20,20,.62);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0A0A0A; --surface:#141414; --ink:#F5F5F5; --muted:#9CA3AF; --line:#262626;
+  --ledger:#60A5FA; --ledger-soft:#1C1C1C; --on-ledger:#0A0A0A; --bubble:#1C1C1C; --ghost:#151515;
+  --i1:#2DD4BF; --i2:#4ADE80; --i3:#F472B6; --i4:#A78BFA; --i5:#FACC15; --i6:#FB923C;
+    --sky1:#1E293B; --sky2:#0F172A; --sky-ink:#BFDBFE; --glass:rgba(20,20,20,.62);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--ledger);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ledger);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px;flex-wrap:wrap}
+.barlinks{display:flex;align-items:center;gap:8px}
+@media (max-width:520px){.bar .me{display:none}.bar{justify-content:flex-end}}
+main#top .avatar.has-img{width:230px;height:230px}
+@media (max-height:880px){main#top .avatar.has-img{width:190px;height:190px}}
+@media (max-height:720px){main#top .avatar.has-img{width:130px;height:130px}}
+@media (max-width:600px){main#top .avatar.has-img{width:170px;height:170px}}
+.bar .pill{font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px;background:var(--surface)}
+.bar .pill:hover,.bar .iconbtn:hover{border-color:var(--ink)}
+.bar .iconbtn{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.bar .iconbtn svg{width:17px;height:17px}
+.bar .theme{width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--surface)}
+.bar .theme svg{width:18px;height:18px}
+.bar .me{font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px}
+.bar nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+
+/* hero: chat first */
+html,body{overflow-x:clip}
+.hero{position:relative;max-width:1120px;margin:0 auto;padding:56px 0 0;text-align:center}
+@media (max-width:600px){.hero{padding:24px 0 0}}
+.hello{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+.hero h1 .tl{white-space:nowrap}
+.hero h1 .sep{color:var(--line);font-weight:300;margin:0 .28em}
+@media (max-width:760px){.hero h1 .tl{display:block}.hero h1 .sep{display:none}}
+.hero h1{font-size:clamp(34px,4.3vw,62px);line-height:1.02;letter-spacing:-.04em;font-weight:700;margin:0 0 28px}
+.avatar{width:200px;height:200px;border-radius:50%;margin:0 auto 32px;display:grid;place-items:center;background:var(--ledger-soft);color:var(--ink);font-size:64px;font-weight:700;letter-spacing:-.04em;position:relative;animation:float 5s ease-in-out infinite}
+@media (max-width:600px){.avatar{width:150px;height:150px;font-size:48px}}
+.avatar.has-img{background:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.avatar img{width:100%;height:100%;object-fit:contain}
+.avatar.talking::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--ledger);animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{from{opacity:.8;transform:scale(.94)}to{opacity:0;transform:scale(1.1)}}
+
+.chat{text-align:left;max-width:520px;margin:0 auto}
+.thread{list-style:none;margin:0 0 14px;padding:4px;display:flex;flex-direction:column;gap:12px;max-height:min(440px,56vh);overflow-y:auto}
+.thread:empty{display:none}
+.msg{max-width:88%;padding:10px 15px;border-radius:18px;font-size:15.5px;line-height:1.55;animation:in .25s ease-out both;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--ledger);color:var(--on-ledger);border-bottom-right-radius:6px}
+.msg.bot{align-self:flex-start;background:var(--bubble);border-bottom-left-radius:6px}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg ul{margin:4px 0 8px;padding-left:20px}.msg li{margin-bottom:3px}
+.msg .via{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+.msg.typing{display:flex;gap:5px;padding:14px 16px}
+.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.composer{position:relative}
+.composer input{width:100%;font:inherit;font-size:16px;padding:17px 64px 17px 24px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.composer input::placeholder{color:#8B9099}
+.composer input:focus{border-color:var(--ledger);outline:none}
+.composer button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:var(--ledger);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s ease}
+.composer button:hover{transform:translateY(-50%) scale(1.06)}
+.composer button:disabled{opacity:.5;cursor:default}
+.composer button svg{width:20px;height:20px}
+
+.quick{display:grid;grid-template-columns:repeat(6,minmax(0,116px));justify-content:center;gap:12px;margin:18px auto 10px}
+@media (max-width:640px){.quick{grid-template-columns:repeat(3,minmax(0,1fr));max-width:400px}}
+.quick button{font:inherit;font-size:15px;font-weight:500;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.quick button svg{width:18px;height:18px}
+.quick button:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.quick button:active{transform:translateY(0) scale(.97)}
+.disclaim{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+main#top{flex:1;position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(52px,12.5vh,168px)}
+main#top .hero{position:relative;z-index:1;padding-top:8px}
+.bgname{position:absolute;left:-50vw;right:-50vw;bottom:0;margin:0;text-align:center;font-size:clamp(110px,24vw,300px);font-weight:700;line-height:1;height:.62em;overflow:hidden;letter-spacing:-.05em;white-space:nowrap;color:var(--ghost);pointer-events:none;user-select:none;opacity:0;animation:bgname 1.6s .9s cubic-bezier(.2,.7,.2,1) forwards;z-index:0}
+body.chatting .wrap{min-height:0}
+body.chatting main#top, body.chatting .bar{display:none}
+@media (max-height:880px){
+  main#top .avatar{width:160px;height:160px;font-size:52px;margin-bottom:22px}
+  main#top .hero h1{margin-bottom:26px}
+  main#top .quick{margin-top:14px}
+}
+@media (max-height:720px){
+  .bar{padding:14px 0}
+  main#top .avatar{width:112px;height:112px;font-size:38px;margin-bottom:16px}
+  main#top .hero h1{font-size:clamp(36px,5.4vw,60px);margin-bottom:12px}
+  main#top .quick button{height:66px}
+  main#top .disclaim{display:none}
+}
+
+/* motion */
+@keyframes bgname{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.rise{opacity:0;filter:blur(10px);transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 120ms + 150ms)}
+@keyframes rise{to{opacity:1;filter:blur(0);transform:none}}
+.wave{display:inline-block;transform-origin:70% 75%;animation:wave 1.6s 1.2s ease-in-out 2}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+.w{opacity:0;filter:blur(4px);animation:word .35s ease-out forwards}
+@keyframes word{to{opacity:1;filter:blur(0)}}
+.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){
+  .rise,.w,.bgname{opacity:1!important;filter:none!important;transform:none!important}
+  #fluid{display:none}
+}
+
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{text-decoration:none;opacity:.85}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+@media (max-width:860px){.sec{grid-template-columns:minmax(0,1fr);gap:18px}}
+.sec > h2{font-size:28px;letter-spacing:-.02em;margin:0;line-height:1.15;font-weight:800}
+.sec > h2 small{display:block;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.45}
+.project{padding:26px 0;border-bottom:1px solid var(--line)}
+.project:first-child{padding-top:0}.project:last-child{border-bottom:0}
+.project h3{font-size:22px;margin:0 0 6px;letter-spacing:-.015em;line-height:1.25}
+.project .sub{color:var(--muted);margin:0 0 12px;font-size:16px}
+.project ul{margin:0 0 14px;padding-left:20px;max-width:44em}
+.project li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--ledger-soft);color:var(--ink);margin:0}
+.plinks{display:flex;gap:18px;font-size:15px;font-weight:500}
+.status{font-size:13px;font-weight:500;color:var(--ledger);border:1px solid var(--ledger);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.jobs{list-style:none;margin:0;padding:0;position:relative}
+.jobs::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;padding:0 0 32px 32px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ledger)}
+.job .when{font-weight:700;font-size:15px;color:var(--ledger)}
+.job h3{font-size:20px;margin:2px 0 0;letter-spacing:-.01em}
+.job .org{color:var(--muted);margin:0 0 8px;font-size:16px}
+.job ul{margin:0;padding-left:20px;max-width:44em}
+.job li{margin-bottom:5px}
+.skills{display:grid;gap:22px}
+.skills h3{font-size:16px;margin:0 0 8px}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:600px){.edu{grid-template-columns:1fr}}
+.edu div{border-top:3px solid var(--ink);padding-top:12px}
+.edu h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+.edu p{margin:0;color:var(--muted);font-size:16px}
+.edu .gpa{color:var(--ink);font-weight:700;margin-top:8px}
+.contact p{font-size:clamp(24px,3.4vw,36px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0 0 20px;max-width:20em}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.theme{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer}
+
+.suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.suggest button{font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.suggest button:hover{border-color:var(--ink)}
+.quick button,.hero .composer input{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#fluid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+.fun{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ftile{border-radius:22px;padding:22px 22px 20px}
+@media (max-width:600px){.fun{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ftile{padding:16px 14px;border-radius:18px}.ftile .femoji{font-size:28px;margin-bottom:10px}.ftile h3{font-size:16px}.ftile p{font-size:14px}}
+.ftile .femoji{font-size:34px;line-height:1;display:block;margin-bottom:14px}
+.ftile h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.ftile p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink);opacity:.85}
+
+/* ---------- chat view (after the first question) ---------- */
+body.chatting .bar, body.chatting main, body.chatting footer{display:none}
+.chatview{min-height:100vh;padding:24px 0 0}
+.chatview[hidden]{display:none}
+.mini{display:block;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.avatar.sm{width:64px;height:64px;font-size:22px;margin:0;animation:none}
+.answer{max-width:760px;margin:0 auto;padding:28px 0 var(--dockh,260px)}
+.view{animation:viewin .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes viewin{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.asked-wrap{display:flex;justify-content:flex-end;margin:0 0 22px}
+.asked{background:var(--ledger);color:var(--on-ledger);padding:9px 16px;border-radius:18px;border-bottom-right-radius:6px;max-width:80%;margin:0;font-size:15.5px;overflow-wrap:anywhere}
+.reply{font-size:18px;line-height:1.7;overflow-wrap:anywhere}
+.reply p{margin:0 0 14px}.reply ul{margin:0 0 14px;padding-left:22px}.reply li{margin-bottom:6px}
+.reply .via{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.typing{display:flex;gap:6px;padding:10px 0}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.vh{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.03em;margin:0 0 28px;line-height:1.1;font-weight:700}
+
+.me-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center;margin-bottom:40px}
+@media (max-width:720px){.me-card{grid-template-columns:minmax(0,1fr);gap:24px}}
+.photo{aspect-ratio:1;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2));display:grid;place-items:center;font-size:clamp(64px,10vw,110px);font-weight:700;letter-spacing:-.04em;color:var(--sky-ink)}
+@media (max-width:720px){.photo{max-width:320px}}
+.photo img{width:100%;height:100%;object-fit:cover}
+.me-info h2{font-size:clamp(32px,4.4vw,46px);margin:0;letter-spacing:-.03em;line-height:1.1}
+.meta{color:var(--muted);font-size:18px;margin:8px 0 24px}
+.meta span{opacity:.45;margin:0 10px}
+.me-info p{font-size:18px;line-height:1.65;margin:0 0 18px}
+.me-info p.hey{margin:0}
+.pills{list-style:none;padding:0;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+.pills li{background:var(--ledger-soft);border-radius:999px;padding:6px 15px;font-size:15px}
+
+.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px) / 3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 8px}
+.carousel::-webkit-scrollbar{display:none}
+@media (max-width:720px){.carousel{grid-auto-columns:72%}.pcard{aspect-ratio:4/5;padding:22px 20px 20px}}
+.pcard{scroll-snap-align:start;aspect-ratio:7/10;border:0;border-radius:28px;color:#fff;text-align:left;padding:28px 24px 24px;display:flex;flex-direction:column;cursor:pointer;font:inherit;transition:transform .25s ease,box-shadow .25s ease}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.pcard .cat{font-size:17px;font-weight:500;opacity:.92}
+.pcard .pt{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin-top:4px}
+.pcard .ptags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.pcard .ptags i{font-style:normal;font-size:12.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:4px 10px;border-radius:999px}
+.pcard .open{font-size:14px;font-weight:600;margin-top:16px;opacity:.85}
+.carnav{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.carnav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ledger-soft);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.carnav button svg{width:20px;height:20px}
+.back{border:0;background:none;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;padding:0;margin:0 0 18px}
+.back:hover{color:var(--ink)}
+.kicker{color:var(--muted);margin:0 0 4px;font-weight:500;font-size:17px}
+.lead{font-size:19px;color:var(--muted);margin:-14px 0 22px}
+.blist{padding-left:22px;margin:0 0 22px;font-size:17px}.blist li{margin-bottom:8px}
+.xp{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.xp li{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--surface)}
+.xp .when{font-size:14px;font-weight:600;color:var(--ledger)}
+.xp h3{margin:2px 0 0;font-size:20px;letter-spacing:-.01em}
+.xp .org{color:var(--muted);margin:0 0 8px;font-size:16px}
+.xp ul{margin:0;padding-left:20px;font-size:16px}.xp ul li{border:0;padding:0;margin-bottom:5px;background:none}
+.sg{margin-bottom:26px}.sg h3{font-size:17px;margin:0 0 10px}
+.ccard{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--surface)}
+.ccard .lead{margin:0 0 14px}
+.cmail{display:inline-block;font-size:clamp(20px,3vw,28px);font-weight:700;margin:0 0 22px;color:var(--ink);overflow-wrap:anywhere}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:34px 16px 14px;background:linear-gradient(to top,var(--paper) 72%,transparent)}
+.dock-in{max-width:940px;margin:0 auto;text-align:center}
+.dock .composer,.dock .disclaim{max-width:760px;margin-left:auto;margin-right:auto}
+.toggleq{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;margin:0 0 10px}
+.toggleq svg{width:14px;height:14px;transition:transform .2s}
+.dock.hideq .toggleq svg{transform:rotate(180deg)}
+.dockq{display:flex;gap:10px;justify-content:center;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px}
+.dockq::-webkit-scrollbar{display:none}
+@media (max-width:720px){.dockq{justify-content:flex-start}}
+.dockq button{flex:none;font:inherit;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.dockq button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.dockq button svg{width:18px;height:18px}
+.dockq button.on{border-color:var(--ink)}
+.dock.hideq .dockq{display:none}
+.morerow{display:none}
+.morerow.open{display:flex}
+.dock .composer input{background:var(--ledger-soft);border-color:transparent}
+.dock .composer input:focus{border-color:var(--ledger)}
+.dock .disclaim{margin:10px auto 0;font-size:12.5px}
+</style>
+</head>
+<body>
+<canvas id="fluid" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="bar">
+    <a class="me" href="#top">Divya Nambur G</a>
+    <div class="barlinks">
+      <a class="pill" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="iconbtn" id="liLink" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <a class="iconbtn" id="ghLink" href="#" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <p class="hello rise" id="hello" style="--d:0"></p>
+      <h1 id="title" class="rise" style="--d:1"></h1>
+      <div class="rise" style="--d:2"><div class="avatar" id="avatar" aria-hidden="true"></div></div>
+
+      <div class="chat rise" style="--d:3">
+        <form class="composer" id="composer">
+          <label for="q" class="sr">Ask me a question</label>
+          <input id="q" type="text" placeholder="Ask me anything…" autocomplete="off" maxlength="500">
+          <button type="submit" id="send" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+      <div class="quick rise" id="quick" style="--d:4"></div>
+      <p class="disclaim rise" id="disclaim" style="--d:5"></p>
+    </div>
+    <p class="bgname" id="bgname" aria-hidden="true"></p>
+
+  </main>
+
+  <div id="chatview" class="chatview" hidden>
+    <button class="mini" id="homeBtn" type="button" aria-label="Back to the home page"><span class="avatar sm" id="miniAvatar"></span></button>
+    <div class="answer" id="answer" aria-live="polite"></div>
+  </div>
+
+</div>
+
+<div class="dock" id="dock" hidden>
+  <div class="dock-in">
+    <button class="toggleq" id="toggleQ" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span>Hide quick questions</span></button>
+    <div class="dockq" id="quick2"></div>
+    <div class="dockq morerow" id="moreRow"></div>
+    <form class="composer" id="composer2">
+      <label for="q2" class="sr">Ask me a question</label>
+      <input id="q2" type="text" placeholder="Ask me anything" autocomplete="off" maxlength="500">
+      <button type="submit" id="send2" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <p class="disclaim" id="disclaim2"></p>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   The page AND the AI assistant both use this object, so anything you
+   add here (projects, facts) is something the assistant can talk about.
+   ===================================================================== */
+const SITE = {
+  name: "Divya Nambur G",
+  firstName: "Divya",
+  title: "Software Engineer | AI Engineer",   // the big headline
+  role: "Software engineer building LLM applications",
+  avatar: "memoji.png",  // your Memoji (home page + small avatar in the chat). If the file is missing, your initials show instead.
+  photo: "photo.jpg",    // your photo on the "Me" card. If the file is missing, your initials show instead.
+  metaLine: "M.S. Computer Science (AI), Dec 2026",   // shown next to your location on the "Me" card
+  intro: "I'm a software engineer who builds LLM applications on top of solid backend systems. I'm finishing my Master's in Computer Science with a concentration in Artificial Intelligence at Yeshiva University.",
+  tags: ["Software Engineer", "AI Engineer", "LLMs and RAG", "Backend", "Finance tech", "Python"],
+  email: "dgovinda@mail.yu.edu",
+  github: "https://github.com/DivyaNamburG",
+  linkedin: "https://www.linkedin.com/in/divyanamburg/",
+  location: "New Jersey",
+  openTo: "Open to software engineering and AI engineering roles.",
+
+  // Paste your Cloudflare Worker URL here once it's set up (see README).
+  // While it's empty, the chat still works using built-in answers from this page.
+  chatEndpoint: "https://divya-portfolio-chat.divyagovindreddy.workers.dev",
+
+  summary: "I discovered computer science while studying electrical engineering, then spent 3+ years building production backend systems for Goldman Sachs, Synchrony and ServiceNow clients. I'm finishing a Master's in Computer Science with a concentration in Artificial Intelligence and now build RAG systems, fine-tuned models and LLM tools.",
+
+  // Extra things the assistant may say about you. Only write what's true.
+  // Examples: hobbies, what kind of team you want, the tech you're learning now.
+  facts: [
+    // "I enjoy ...",
+    // "Right now I'm learning LangGraph by building a multi-agent research assistant.",
+  ],
+
+  projects: [
+    {
+      title: "AutoRAG: Conversational AI Analytics Platform",
+      short: "AutoRAG",              // big name on the project card
+      category: "AI Platform",       // small label above it
+      summary: "A platform that lets non-technical teams set up and deploy their own RAG chatbots.",
+      // status: "In progress",
+      bullets: [
+        "Built a full-stack RAG platform that lets non-technical users configure and deploy retrieval-augmented generation systems for HR, legal and academic use cases.",
+        "Designed a custom LLM-as-Judge evaluation framework achieving 98% faithfulness and 97% overall quality, with observability checks for production AI governance."
+      ],
+      tags: ["Python", "FastAPI", "React", "LangChain", "FAISS", "Groq LLM", "RAG", "Evaluation"],
+      repo: "https://github.com/DivyaNamburG/AutoRag",
+      demo: ""
+    },
+    {
+      title: "Intraday Trading AI: ML Signal and Sentiment Pipelines",
+      short: "Intraday Trading AI",
+      category: "ML Pipeline",
+      summary: "Trading signals from technical indicators and news sentiment, run as an automated pipeline.",
+      bullets: [
+        "Engineered a gradient-boosted (XGBoost) model on RSI, EMA and ATR features and backtested it, applying a hypothesis-test-validate cycle to measure predictive accuracy and portfolio impact.",
+        "Added NLP sentiment signals from financial news and social data; containerized the pipeline with Docker and Airflow for reproducible, automated runs."
+      ],
+      tags: ["Python", "XGBoost", "NLP", "Sentiment analysis", "Docker", "Airflow"],
+      repo: "https://github.com/DivyaNamburG/intraday_trading_ai",
+      demo: ""
+    }
+  ],
+
+  experience: [
+    {
+      role: "Graduate Assistant – Process Automation",
+      org: "Yeshiva University, Registrar's Office",
+      place: "New York, NY",
+      dates: "Mar 2025 – Present",
+      bullets: [
+        "Built a Python/Playwright automation tool for BDMS uploads, cutting per-file processing time by 87% and handling batches of 475+ files per session.",
+        "Scan, index and digitally file student academic records in Banner Document Management Suite (BDMS) with a focus on accuracy and data integrity."
+      ]
+    },
+    {
+      role: "Technology Analyst",
+      org: "Infosys (Goldman Sachs Research, Relay App)",
+      place: "Bangalore, India",
+      dates: "May 2024 – Jan 2025",
+      bullets: [
+        "Developed and enhanced Java/Spring Boot REST APIs delivering scalable financial data inside the Goldman Sachs Research Relay application.",
+        "Resolved 55+ Jira tickets (features and bug fixes) in an Agile team, reducing reported defects by ~28%."
+      ]
+    },
+    {
+      role: "Senior Software Engineer",
+      org: "Capgemini (Banking and Financial Services)",
+      place: "Bangalore, India",
+      dates: "Jan 2022 – May 2024",
+      bullets: [
+        "Built and enhanced 12 REST APIs across 6 microservices and shipped 24 updates for Synchrony's loyalty platform, reaching sub-175ms response times through targeted performance tuning.",
+        "Modularized components, strengthened error handling and executed 14 Pivotal Cloud Foundry (PCF) deployments, improving reliability and delivery velocity."
+      ]
+    },
+    {
+      role: "Software Engineer",
+      org: "Input Zero Technologies (ServiceNow Platform)",
+      place: "Bangalore, India",
+      dates: "Dec 2020 – Dec 2021",
+      bullets: [
+        "Developed 22 reusable workflows and configured 47 Service Catalog items using client scripts, UI policies and data policies, reducing manual client processes by 58%.",
+        "Built 35 dashboards and reports; configured SLAs and notifications, improving resolution efficiency by 74%."
+      ]
+    }
+  ],
+
+  skills: [
+    { group: "ML and GenAI", items: ["PyTorch", "LangChain", "HuggingFace Transformers", "LlamaIndex", "RAG", "LLM Inference", "LoRA", "QLoRA", "BERT", "GPT", "Embeddings", "Vector / Similarity Search (FAISS)", "XGBoost", "Scikit-learn", "TensorFlow", "Keras", "NLP", "Fine-tuning", "Model Evaluation", "Prompt Engineering"] },
+    { group: "Languages", items: ["Python", "Java", "SQL"] },
+    { group: "Backend and data", items: ["REST APIs", "FastAPI", "Spring Boot", "Microservices", "PostgreSQL", "Pandas", "NumPy", "Matplotlib", "Feature Engineering"] },
+    { group: "Cloud and MLOps", items: ["AWS", "Docker", "Apache Airflow", "Jenkins", "Git", "Observability", "Selenium", "Jira", "Agile/Scrum"] }
+  ],
+
+  education: [
+    { school: "Yeshiva University, Katz School of Science and Health", degree: "Master of Science, Computer Science (Concentration: Artificial Intelligence)", place: "New York, NY", dates: "Dec 2026", gpa: "GPA: 4.0" },
+    { school: "Reva University", degree: "Bachelor of Engineering, Electrical and Electronics Engineering", place: "Bangalore, India", dates: "Jul 2020", gpa: "GPA: 3.53" }
+  ],
+
+  // The quick-question buttons under the chat box
+  // What you do for fun (the "Fun" tab). Only write what's true.
+  fun: [
+    { emoji: "🏃‍♀️", title: "Running",          text: "Recently laced up and loving it" },
+    { emoji: "🏋️‍♀️", title: "Fitness",          text: "Gym regular, staying strong and active" },
+    { emoji: "☕", title: "Café hopping",     text: "Always hunting for the next great coffee spot" },
+    { emoji: "🍜", title: "Food exploring",   text: "Trying new restaurants around the city" },
+    { emoji: "🎧", title: "Music and shows",  text: "Good playlists and a good watchlist" }
+  ],
+
+  quickQuestions: [
+    { label: "Me",         icon: "smile",     view: "me",         q: "Tell me about yourself." },
+    { label: "Projects",   icon: "briefcase", view: "projects",   q: "What projects have you built?" },
+    { label: "Experience", icon: "clock",     view: "experience", q: "Where have you worked?" },
+    { label: "Skills",     icon: "layers",    view: "skills",     q: "What are your skills?" },
+    { label: "Fun",        icon: "party",     view: "fun",        q: "What do you do for fun?" },
+    { label: "Contact",    icon: "user",      view: "contact",    q: "How can I contact you?" }
+  ],
+  // Extra questions behind the "…" button in the chat view
+  moreQuestions: [
+    { label: "Education",           view: "education", q: "Tell me about your education." },
+    { label: "Finance experience",  q: "Do you have experience in finance?" },
+    { label: "LLM and RAG work",    q: "What have you built with LLMs and RAG?" },
+    { label: "Download resume",     href: "resume.pdf" }
+  ]
+};
+/* ===================== END OF CONTENT ===================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+/* ---------- page content ---------- */
+$("hello").innerHTML = `Hey, I'm ${esc(SITE.firstName)} <span class="wave" aria-hidden="true">👋</span>`;
+$("liLink").href = SITE.linkedin; $("ghLink").href = SITE.github;
+$("title").innerHTML = SITE.title.split("|").map(t => `<span class="tl">${esc(t.trim())}</span>`).join(` <span class="sep" aria-hidden="true">|</span> `);
+$("bgname").textContent = SITE.firstName;
+/* images fall back to initials if the file isn't uploaded yet */
+const INITIALS = esc(SITE.firstName[0] + (SITE.name.split(" ")[1] || "")[0]);
+function putImage(el, src, alt){
+  if (!src){ el.innerHTML = INITIALS; return; }
+  const img = new Image(); img.alt = alt || "";
+  img.onload = () => { el.innerHTML = ""; el.appendChild(img); el.classList.add("has-img"); };
+  img.onerror = () => { el.innerHTML = `<span aria-hidden="true">${INITIALS}</span>`; el.classList.remove("has-img"); };
+  img.src = src; el.innerHTML = INITIALS;
+}
+putImage($("avatar"), SITE.avatar);
+$("disclaim").textContent = $("disclaim2").textContent = SITE.chatEndpoint
+  ? "Answers are written by an AI from the content of this page. It can make mistakes, so check anything important with me."
+  : "Pick a topic or ask a question. Answers come from the content of this page.";
+
+
+/* ---------- knowledge base: one chunk per fact ---------- */
+const CHUNKS = [];
+CHUNKS.push({ title: "About", text: SITE.summary });
+CHUNKS.push({ title: "Contact", text: `Email: ${SITE.email}. LinkedIn: ${SITE.linkedin}. GitHub: ${SITE.github}. Location: ${SITE.location}. ${SITE.openTo}` });
+SITE.facts.forEach(f => CHUNKS.push({ title: "About", text: f }));
+SITE.projects.forEach(p => CHUNKS.push({ title: "Project: " + p.title,
+  text: `${p.summary} ${p.bullets.join(" ")} Tools: ${(p.tags||[]).join(", ")}.${p.status ? " Status: " + p.status + "." : ""}${p.repo ? " Code: " + p.repo : ""}${p.demo ? " Demo: " + p.demo : ""}` }));
+SITE.experience.forEach(j => CHUNKS.push({ title: `Experience: ${j.role}, ${j.org} (${j.dates}, ${j.place})`, text: j.bullets.join(" ") }));
+SITE.skills.forEach(s => CHUNKS.push({ title: "Skills: " + s.group, text: s.items.join(", ") }));
+SITE.education.forEach(e => CHUNKS.push({ title: "Education: " + e.school, text: `${e.degree}, ${e.place}, ${e.dates}, ${e.gpa}` }));
+SITE.fun.forEach(f => CHUNKS.push({ title: "For fun: " + f.title, text: f.text }));
+
+/* keyword retriever, used to pick context once the knowledge base outgrows the budget */
+const STOP = new Set("a an the and or of to in on for with my your you me i is are was were what which who how where when why do does did any have has about at by from as it this that be can tell".split(" "));
+const tok = s => s.toLowerCase().replace(/[^a-z0-9+\- ]/g," ").split(/\s+/).filter(t => t && !STOP.has(t));
+function retrieve(q, budget){
+  const terms = tok(q);
+  const scored = CHUNKS.map((c, i) => {
+    const words = tok(c.title + " " + c.text);
+    let s = 0; terms.forEach(t => { if (words.some(w => w === t || (t.length > 3 && w.startsWith(t)))) s += 1; });
+    return { c, s: s + (i < 2 ? 0.5 : 0) };   // About + Contact always rank a little
+  }).sort((a,b) => b.s - a.s);
+  const out = []; let used = 0;
+  for (const {c} of scored){ const t = `## ${c.title}\n${c.text}\n`; if (used + t.length > budget) continue; out.push(t); used += t.length; }
+  return out.join("\n");
+}
+function buildContext(q){
+  const all = CHUNKS.map(c => `## ${c.title}\n${c.text}\n`).join("\n");
+  return all.length <= 7000 ? all : retrieve(q, 7000);   // small site: send everything
+}
+
+/* ---------- built-in answers (used until the AI backend is connected, or if it fails) ---------- */
+const GENERIC = new Set("experience experiences work worked working job jobs project projects skill skills built build know knowledge good familiar used use using main top best most tools tool stack tech technologies".split(" "));
+const near = (w, t) => w === t || (t.length > 3 && w.startsWith(t)) || (t.length > 5 && w.length > 5 && w.slice(0, 6) === t.slice(0, 6)) || (t.endsWith("s") && t.length > 3 && w === t.slice(0, -1));
+function topicHits(q){
+  const terms = tok(q).filter(t => !GENERIC.has(t));
+  return CHUNKS.map(c => ({ c, s: terms.filter(t => tok(c.title + " " + c.text).some(w => near(w, t))).length }))
+    .filter(h => h.s > 0).map(h => ({ ...h, s: h.s - (h.c.title === "About" ? 0.5 : 0) })).sort((a,b) => b.s - a.s).slice(0, 3);
+}
+const brief = t => { const m = t.match(/^(.{40,230}?[.!?])(\s|$)/); return m ? m[1] : (t.length > 230 ? t.slice(0, 227) + "…" : t); };
+function localAnswer(q){
+  const s = q.toLowerCase();
+  const has = (...w) => w.some(x => s.includes(x));
+  const specific = topicHits(q);
+  if (specific.length && !has("contact","email","yourself","about you")) return "Here's what's relevant from my background:\n" + specific.map(h => `- **${h.c.title.replace(/^\w+: /,"").replace(/ \((\w{3} \d{4}[^,]*), [^)]*\)$/, " ($1)")}**: ${brief(h.c.text)}`).join("\n");
+  if (has("contact","email","reach","hire","linkedin")) return `You can email me at [${SITE.email}](mailto:${SITE.email}), or find me on [LinkedIn](${SITE.linkedin}) and [GitHub](${SITE.github}). ${SITE.openTo}`;
+  if (has("project","built","build")) return "Here's what I've built:\n" + SITE.projects.map(p => `- **${p.title}**: ${p.summary}`).join("\n") + "\n\nTap [Projects](#projects) to see the project cards.";
+  if (has("experience","work","worked","job","career","company")) return "Where I've worked:\n" + SITE.experience.map(j => `- **${j.role}**, ${j.org.split(" (")[0]} (${j.dates})`).join("\n");
+  if (has("skill","stack","tech","tools","language")) return SITE.skills.map(g => `- **${g.group}**: ${g.items.slice(0,8).join(", ")}${g.items.length > 8 ? " and more" : ""}`).join("\n");
+  if (has("education","degree","study","studied","gpa","university","master","bachelor")) return SITE.education.map(e => `- **${e.degree}**, ${e.school} (${e.dates}), ${e.gpa}`).join("\n");
+  if (has("about","yourself","who are","introduce")) return SITE.summary;
+  return UNKNOWN;
+}
+const UNKNOWN = `I don't have that on my site yet. You can ask about my projects, experience, skills or education, or email me at [${SITE.email}](mailto:${SITE.email}).`;
+/* which card view a typed question is asking for, if any */
+function intentOf(q){
+  const s = q.toLowerCase(), t = (...w) => w.some(x => new RegExp("\\b" + x).test(s));
+  if (/^\s*(hi|hey|hello|yo|hiya|good (morning|afternoon|evening))\b[\s!.?]*$/.test(s)) return "hello";
+  if (t("fun", "hobby", "hobbies", "free time", "spare time", "weekend", "outside of work", "outside work", "interests", "pastime", "relax", "unwind")) return "fun";
+  if (t("why should", "hire you", "stand out", "unique", "where are you based", "based in", "where do you live", "located", "where are you from")) return "me";
+  if (t("contact", "email", "reach", "linkedin", "get in touch", "phone", "looking for", "open to", "available", "job search", "opportunit", "relocat", "start date", "when can you start")) return "contact";
+  if (t("strongest", "best at", "good at", "top skill", "main skill", "expert", "specialize", "specialise")) return "skills";
+  if (t("yourself", "who are you", "about you", "introduce", "your background", "your story", "what do you do", "what are you", "your role", "your job", "for a living", "working on", "currently", "right now", "tell me more", "strength", "who is", "summar")) return "me";
+  if (t("education", "degree", "study", "studied", "gpa", "university", "college", "master", "bachelor")) return "education";
+  if (t("project", "built", "build", "made", "portfolio")) return "projects";
+  if (t("skill", "stack", "tech", "tools", "language", "framework")) return "skills";
+  if (t("experience", "work", "job", "career", "compan", "employ")) return "experience";
+  return null;
+}
+
+/* ---------- tiny, safe markdown: escape first, then bold, links, lists ---------- */
+function md(text){
+  const inline = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|#)[^)\s]+)\)/g, (m, a, u) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${a}</a>`);
+  const out = []; let list = null;
+  text.trim().split("\n").forEach(line => {
+    const m = line.match(/^\s*[-*•]\s+(.*)/);
+    if (m){ if (!list){ list = []; out.push(list); } list.push(inline(m[1])); }
+    else { list = null; if (line.trim()) out.push(`<p>${inline(line)}</p>`); }
+  });
+  return out.map(b => Array.isArray(b) ? `<ul>${b.map(i => `<li>${i}</li>`).join("")}</ul>` : b).join("");
+}
+
+/* ---------- chat view: each answer replaces the last one ---------- */
+const convo = [];          // kept for the AI's follow-up context, never shown
+let busy = false;
+const initials = esc(SITE.firstName[0] + (SITE.name.split(" ")[1] || "")[0]);
+putImage($("miniAvatar"), SITE.avatar);
+const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function revealWords(el){
+  if (reduce()) return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) nodes.push(walker.currentNode);
+  const total = nodes.reduce((n, t) => n + t.nodeValue.split(/\s+/).length, 0);
+  const step = Math.min(28, 1400 / Math.max(total, 1));
+  let i = 0;
+  nodes.forEach(t => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+      const sp = document.createElement("span"); sp.className = "w"; sp.textContent = part;
+      sp.style.animationDelay = (i++ * step) + "ms"; frag.appendChild(sp);
+    });
+    t.replaceWith(frag);
+  });
+}
+
+function setURL(q){
+  try {
+    const u = new URL(location.href);
+    if (q) u.searchParams.set("query", q); else u.searchParams.delete("query");
+    history.replaceState(null, "", u);
+  } catch (e) {}
+}
+function fitDock(){ document.documentElement.style.setProperty("--dockh", ($("dock").offsetHeight + 40) + "px"); }
+function openChat(label){
+  if (!document.body.classList.contains("chatting")){
+    document.body.classList.add("chatting");
+    $("chatview").hidden = false; $("dock").hidden = false;
+  }
+  setURL(label); fitDock();
+}
+function goHome(){
+  document.body.classList.remove("chatting");
+  $("chatview").hidden = true; $("dock").hidden = true; $("answer").innerHTML = "";
+  markActive(null); setURL(null); scrollTo(0, 0); $("q").focus();
+}
+function show(html, reveal){
+  $("answer").innerHTML = `<div class="view">${html}</div>`;
+  if ($("mePhoto")) putImage($("mePhoto"), SITE.photo, "Photo of " + SITE.name);
+  scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" });
+  if (reveal) $("answer").querySelectorAll(".reply").forEach(revealWords);
+}
+const asked = q => `<div class="asked-wrap"><p class="asked">${esc(q)}</p></div>`;
+const pills = arr => `<ul class="pills">${arr.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+const ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d > 0 ? "M5 12h14M13 6l6 6-6 6" : "M19 12H5M11 6l-6 6 6 6"}"/></svg>`;
+const GRADS = [
+  "linear-gradient(165deg,#050505 0%,#1d1d1f 100%)",
+  "linear-gradient(180deg,#0b0b0c 0%,#4b4b50 48%,#f6c56b 100%)",
+  "linear-gradient(165deg,#0e0e10 0%,#5a1616 55%,#120708 100%)",
+  "linear-gradient(165deg,#07122b 0%,#1d4ed8 100%)",
+  "linear-gradient(165deg,#04211f 0%,#0f766e 100%)"
+];
+
+const VIEWS = {
+  me: () => `
+    <div class="me-card">
+      <div class="photo" id="mePhoto"></div>
+      <div class="me-info">
+        <h2>${esc(SITE.name)}</h2>
+        <p class="meta">${esc(SITE.location)}<span aria-hidden="true">•</span>${esc(SITE.metaLine)}</p>
+        <p class="hey">Hey <span class="wave" aria-hidden="true">👋</span></p>
+        <p>${esc(SITE.intro)}</p>
+        ${pills(SITE.tags)}
+      </div>
+    </div>
+    <div class="reply">${md(SITE.summary + (SITE.facts.length ? "\n" + SITE.facts.join(" ") : ""))}</div>`,
+  projects: () => `
+    <h2 class="vh">My projects</h2>
+    <div class="carousel" id="car">${SITE.projects.map((p, i) => `
+      <button class="pcard" type="button" data-p="${i}" style="background:${p.gradient || GRADS[i % GRADS.length]}">
+        <span class="cat">${esc(p.category || "Project")}</span>
+        <span class="pt">${esc(p.short || p.title)}</span>
+        <span class="ptags">${(p.tags || []).slice(0, 4).map(t => `<i>${esc(t)}</i>`).join("")}</span>
+        <span class="open">View details</span>
+      </button>`).join("")}</div>
+    ${SITE.projects.length > 3 || innerWidth <= 720 ? `<div class="carnav"><button type="button" data-dir="-1" aria-label="Previous projects">${ARROW(-1)}</button><button type="button" data-dir="1" aria-label="Next projects">${ARROW(1)}</button></div>` : ""}`,
+  project: i => { const p = SITE.projects[i]; return `
+    <button class="back" type="button" data-view="projects">← All projects</button>
+    <p class="kicker">${esc(p.category || "Project")}${p.status ? " · " + esc(p.status) : ""}</p>
+    <h2 class="vh">${esc(p.title)}</h2>
+    <p class="lead">${esc(p.summary || "")}</p>
+    <ul class="blist">${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+    ${pills(p.tags || [])}
+    <div class="links" style="margin-top:22px">
+      ${p.repo ? `<a class="btn primary" href="${esc(p.repo)}" target="_blank" rel="noopener">View code</a>` : ""}
+      ${p.demo ? `<a class="btn" href="${esc(p.demo)}" target="_blank" rel="noopener">Watch demo</a>` : ""}
+    </div>`; },
+  experience: () => `
+    <h2 class="vh">Experience</h2>
+    <ol class="xp">${SITE.experience.map(j => `
+      <li><span class="when">${esc(j.dates)}</span><h3>${esc(j.role)}</h3><p class="org">${esc(j.org)}, ${esc(j.place)}</p>
+      <ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></li>`).join("")}</ol>`,
+  skills: () => `
+    <h2 class="vh">Skills</h2>
+    ${SITE.skills.map(g => `<div class="sg"><h3>${esc(g.group)}</h3>${pills(g.items)}</div>`).join("")}`,
+  education: () => `
+    <h2 class="vh">Education</h2>
+    <ol class="xp">${SITE.education.map(e => `
+      <li><span class="when">${esc(e.dates)}</span><h3>${esc(e.degree)}</h3><p class="org">${esc(e.school)}, ${esc(e.place)}</p><strong>${esc(e.gpa)}</strong></li>`).join("")}</ol>`,
+  fun: () => `
+    <h2 class="vh">For fun</h2>
+    <div class="fun">${SITE.fun.map((f, i) => `
+      <div class="ftile" style="background:${FUN_TINTS[i % FUN_TINTS.length]}">
+        <span class="femoji" aria-hidden="true">${esc(f.emoji)}</span>
+        <h3>${esc(f.title)}</h3>
+        <p>${esc(f.text)}</p>
+      </div>`).join("")}</div>`,
+  contact: () => `
+    <h2 class="vh">Contact</h2>
+    <div class="ccard">
+      <p class="lead">${esc(SITE.openTo)}</p>
+      <a class="cmail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
+      <div class="links">
+        <a class="btn primary" href="mailto:${esc(SITE.email)}">Email me</a>
+        <a class="btn" href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="${esc(SITE.github)}" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="resume.pdf">Resume (PDF)</a>
+      </div>
+    </div>`
+};
+const LABEL = { me: "Me", projects: "Projects", experience: "Experience", skills: "Skills", education: "Education", fun: "Fun", contact: "Contact" };
+const FUN_TINTS = ["rgba(16,185,129,.13)", "rgba(59,130,246,.13)", "rgba(234,88,12,.13)", "rgba(219,39,119,.12)", "rgba(124,58,237,.13)"];
+const LEADS = {
+  fun: "When I'm not building, here's where you'll find me.",
+  projects: "Here are some things I've built. Tap a card for the details.",
+  experience: "Here's where I've worked so far.",
+  skills: "These are the tools and areas I work with.",
+  education: "Here's my education.",
+  contact: "I'd love to hear from you. Here's how to reach me."
+};
+const TYPING = `<div class="typing" aria-label="Thinking"><i></i><i></i><i></i></div>`;
+const sleep = ms => new Promise(r => setTimeout(r, reduce() ? 0 : ms));
+const SUGGEST = `<div class="suggest">${["me", "projects", "experience", "skills"].map(v => `<button type="button" data-view="${v}" data-ask="1">${LABEL[v]}</button>`).join("")}</div>`;
+
+function markActive(view){ document.querySelectorAll("#quick2 button").forEach(b => b.classList.toggle("on", !!view && b.dataset.view === view)); }
+function setBusy(on){ busy = on; $("send").disabled = $("send2").disabled = on; $("miniAvatar").classList.toggle("talking", on); }
+
+async function callAI(q){
+  if (!SITE.chatEndpoint) return null;
+  try {
+    const r = await fetch(SITE.chatEndpoint, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: convo.slice(-6), context: buildContext(q) })
+    });
+    const data = await r.json();
+    if (!r.ok || !data.answer) throw new Error(data.error || r.status);
+    return data.answer;
+  } catch (e) { console.warn("AI backend unavailable, using built-in answer:", e); return null; }
+}
+
+/* open a card view; with a question it plays like a chat turn */
+async function openView(view, arg, q){
+  if (busy) return;
+  if (q === undefined && SITE.quickQuestions.concat(SITE.moreQuestions).some(b => b.view === view)) q = (SITE.quickQuestions.concat(SITE.moreQuestions).find(b => b.view === view) || {}).q;
+  if (view === "project") q = null;
+  openChat(q || LABEL[view] || view);
+  markActive(view === "project" ? "projects" : view);
+  if (q){
+    setBusy(true);
+    show(asked(q) + TYPING);
+    await sleep(650);
+    convo.push({ role: "user", content: q });
+  }
+  const body = view === "project" ? VIEWS.project(arg) : VIEWS[view]();
+  const aiSlot = q && SITE.chatEndpoint ? `<div class="reply ai-slot" style="margin-top:28px">${TYPING}</div>` : "";
+  show((q ? asked(q) : "") + (LEADS[view] && q ? `<div class="reply">${md(LEADS[view])}</div>` : "") + body + aiSlot, true);
+  setBusy(false);
+  if (aiSlot){
+    const slot = $("answer").querySelector(".ai-slot");
+    const ans = await callAI(q);
+    if (!slot.isConnected) return;
+    if (ans){ convo.push({ role: "assistant", content: ans }); slot.innerHTML = md(ans); revealWords(slot); }
+    else slot.remove();
+  }
+}
+
+/* a typed question */
+async function ask(q){
+  q = String(q || "").trim().slice(0, 500);
+  if (!q || busy) return;
+  $("q").value = $("q2").value = "";
+  const intent = intentOf(q);
+  if (intent === "hello"){
+    openChat(q); markActive(null); setBusy(true);
+    show(asked(q) + TYPING); await sleep(450);
+    show(asked(q) + `<div class="reply">${md(`Hi! I'm ${SITE.firstName}'s portfolio assistant. Ask me anything about my work, or pick a topic:`)}${SUGGEST}</div>`, true);
+    setBusy(false); return;
+  }
+  const strong = ["contact", "me", "education", "fun"].includes(intent) || (intent === "skills" && /strongest|best at|good at|top skill|main skill|expert|speciali/.test(q.toLowerCase()));
+  const view = strong ? intent : (topicHits(q).length ? null : intent);
+  if (view) return openView(view, undefined, q);
+  setBusy(true);
+  openChat(q); markActive(null);
+  convo.push({ role: "user", content: q });
+  show(asked(q) + TYPING);
+  let answer = await callAI(q), viaAI = !!answer;
+  if (!answer) { await sleep(500); answer = localAnswer(q); }
+  convo.push({ role: "assistant", content: answer });
+  const extra = (!viaAI && answer === UNKNOWN ? SUGGEST : "") +
+    (SITE.chatEndpoint && !viaAI ? `<span class="via">The AI is offline right now, so this answer comes straight from my site.</span>` : "");
+  show(asked(q) + `<div class="reply">${md(answer)}${extra}</div>`, true);
+  setBusy(false); $("q2").focus({ preventScroll: true });
+}
+
+/* quick buttons (home page and chat dock) */
+const ICONS = {
+  party: '<path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+  user: '<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 11-5.7"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="m19.5 19.5 1.5 1.5"/>',
+  dots: '<circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>'
+};
+const icon = (name, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.smile}</svg>`;
+const quickBtn = (b, i) => `<button type="button" data-i="${i}" data-view="${b.view || ""}">${icon(b.icon, `var(--i${i % 6 + 1})`)}${esc(b.label)}</button>`;
+$("quick").innerHTML = SITE.quickQuestions.map(quickBtn).join("");
+$("quick2").innerHTML = SITE.quickQuestions.map(quickBtn).join("") +
+  `<button type="button" id="moreBtn" aria-expanded="false" aria-label="More questions">${icon("dots", "var(--muted)")}</button>`;
+$("moreRow").innerHTML = SITE.moreQuestions.map((b, i) => `<button type="button" data-m="${i}">${esc(b.label)}</button>`).join("");
+function runQuick(b){
+  if (!b) return;
+  if (b.href) { window.open(b.href, "_blank", "noopener"); return; }
+  if (b.view) openView(b.view, undefined, b.q); else ask(b.q);
+}
+[$("quick"), $("quick2")].forEach(row => row.addEventListener("click", e => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  if (btn.id === "moreBtn") { const open = $("moreRow").classList.toggle("open"); btn.setAttribute("aria-expanded", open); fitDock(); return; }
+  runQuick(SITE.quickQuestions[btn.dataset.i]);
+}));
+$("moreRow").addEventListener("click", e => { const btn = e.target.closest("button"); if (btn) runQuick(SITE.moreQuestions[btn.dataset.m]); });
+$("toggleQ").addEventListener("click", () => {
+  const hidden = $("dock").classList.toggle("hideq");
+  $("toggleQ").setAttribute("aria-expanded", !hidden);
+  $("toggleQ").querySelector("span").textContent = hidden ? "Show quick questions" : "Hide quick questions";
+  fitDock();
+});
+/* Enter key and arrow button call ask() directly, so asking works even where
+   form submission is blocked (sandboxed previews, some embeds) */
+[["composer", "q", "send"], ["composer2", "q2", "send2"]].forEach(([form, input, btn]) => {
+  $(form).addEventListener("submit", e => e.preventDefault());
+  $(input).addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask($(input).value); }
+  });
+  $(btn).addEventListener("click", e => { e.preventDefault(); ask($(input).value); });
+});
+$("homeBtn").addEventListener("click", goHome);
+addEventListener("resize", () => { if (!$("dock").hidden) fitDock(); });
+
+/* clicks inside an answer: project cards, carousel arrows, back links, #section links */
+$("answer").addEventListener("click", e => {
+  const card = e.target.closest(".pcard"); if (card) { openView("project", +card.dataset.p, null); return; }
+  const nav = e.target.closest(".carnav button"); if (nav) { const car = $("car"); car.scrollBy({ left: nav.dataset.dir * car.clientWidth * 0.8, behavior: reduce() ? "auto" : "smooth" }); return; }
+  const back = e.target.closest("[data-view]"); if (back) { openView(back.dataset.view, undefined, back.dataset.ask ? undefined : null); return; }
+  const a = e.target.closest('a[href^="#"]'); if (a && VIEWS[a.getAttribute("href").slice(1)]) { e.preventDefault(); openView(a.getAttribute("href").slice(1), undefined, null); }
+});
+
+/* links like yoursite/?query=Who%20are%20you open straight into the chat */
+try { const q0 = new URL(location.href).searchParams.get("query"); if (q0) { const v = Object.keys(LABEL).find(k => LABEL[k].toLowerCase() === q0.toLowerCase()); v ? openView(v) : ask(q0); } } catch (e) {}
+
+/* Colorful fluid that follows the cursor: a small WebGL fluid simulation
+   (advection, vorticity, pressure projection), drawn as soft pastel colors.
+   Based on the technique popularised by Pavel Dobryakov's WebGL Fluid Simulation (MIT). */
+(function fluid(){
+  const canvas = $("fluid");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) { canvas.remove(); return; }
+  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, depth: false, stencil: false, antialias: false, preserveDrawingBuffer: false });
+  if (!gl) { canvas.remove(); return; }
+
+  const CFG = {
+    SIM_RES: 128, DYE_RES: 512,
+    DENSITY_DISSIPATION: 0.5, VELOCITY_DISSIPATION: 0.8,
+    PRESSURE: 0.8, PRESSURE_ITERATIONS: 20, CURL: 18,
+    SPLAT_RADIUS: 0.22, SPLAT_FORCE: 5000, OPACITY: 0.5
+  };
+
+  /* ----- texture format support ----- */
+  const half = gl.getExtension("OES_texture_half_float");
+  const halfLinear = gl.getExtension("OES_texture_half_float_linear");
+  const full = gl.getExtension("OES_texture_float");
+  const fullLinear = gl.getExtension("OES_texture_float_linear");
+  function fbSupported(type){
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 4, 4, 0, gl.RGBA, type, null);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.deleteFramebuffer(f); gl.deleteTexture(t); return ok;
+  }
+  let TYPE, LINEAR;
+  if (half && fbSupported(half.HALF_FLOAT_OES)) { TYPE = half.HALF_FLOAT_OES; LINEAR = !!halfLinear; }
+  else if (full && fbSupported(gl.FLOAT)) { TYPE = gl.FLOAT; LINEAR = !!fullLinear; }
+  else { canvas.remove(); return; }
+  const FILTER = LINEAR ? gl.LINEAR : gl.NEAREST;
+
+  /* ----- shaders ----- */
+  const VERT = `precision highp float;
+    attribute vec2 aPosition; varying vec2 vUv, vL, vR, vT, vB; uniform vec2 texelSize;
+    void main(){ vUv = aPosition * .5 + .5; vL = vUv - vec2(texelSize.x, 0.); vR = vUv + vec2(texelSize.x, 0.);
+      vT = vUv + vec2(0., texelSize.y); vB = vUv - vec2(0., texelSize.y); gl_Position = vec4(aPosition, 0., 1.); }`;
+  const HEAD = `precision highp float; precision highp sampler2D; varying vec2 vUv, vL, vR, vT, vB;\n`;
+  const FRAG = {
+    splat: `uniform sampler2D uTarget; uniform float aspectRatio, radius; uniform vec3 color; uniform vec2 point;
+      void main(){ vec2 p = vUv - point; p.x *= aspectRatio; vec3 s = exp(-dot(p, p) / radius) * color;
+        gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + s, 1.); }`,
+    advection: `uniform sampler2D uVelocity, uSource; uniform vec2 texelSize, dyeTexelSize; uniform float dt, dissipation;
+      vec4 bilerp(sampler2D sam, vec2 uv, vec2 ts){ vec2 st = uv / ts - .5; vec2 i = floor(st); vec2 f = fract(st);
+        vec4 a = texture2D(sam, (i + vec2(.5, .5)) * ts), b = texture2D(sam, (i + vec2(1.5, .5)) * ts);
+        vec4 c = texture2D(sam, (i + vec2(.5, 1.5)) * ts), d = texture2D(sam, (i + vec2(1.5, 1.5)) * ts);
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
+      void main(){
+      #ifdef MANUAL
+        vec2 coord = vUv - dt * bilerp(uVelocity, vUv, texelSize).xy * texelSize; vec4 r = bilerp(uSource, coord, dyeTexelSize);
+      #else
+        vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize; vec4 r = texture2D(uSource, coord);
+      #endif
+        gl_FragColor = r / (1. + dissipation * dt); }`,
+    divergence: `uniform sampler2D uVelocity;
+      void main(){ float L = texture2D(uVelocity, vL).x, R = texture2D(uVelocity, vR).x, T = texture2D(uVelocity, vT).y, B = texture2D(uVelocity, vB).y;
+        vec2 C = texture2D(uVelocity, vUv).xy;
+        if (vL.x < 0.) L = -C.x; if (vR.x > 1.) R = -C.x; if (vT.y > 1.) T = -C.y; if (vB.y < 0.) B = -C.y;
+        gl_FragColor = vec4(.5 * (R - L + T - B), 0., 0., 1.); }`,
+    curl: `uniform sampler2D uVelocity;
+      void main(){ float L = texture2D(uVelocity, vL).y, R = texture2D(uVelocity, vR).y, T = texture2D(uVelocity, vT).x, B = texture2D(uVelocity, vB).x;
+        gl_FragColor = vec4(.5 * (R - L - T + B), 0., 0., 1.); }`,
+    vorticity: `uniform sampler2D uVelocity, uCurl; uniform float curl, dt;
+      void main(){ float L = texture2D(uCurl, vL).x, R = texture2D(uCurl, vR).x, T = texture2D(uCurl, vT).x, B = texture2D(uCurl, vB).x, C = texture2D(uCurl, vUv).x;
+        vec2 force = .5 * vec2(abs(T) - abs(B), abs(R) - abs(L)); force /= length(force) + .0001; force *= curl * C; force.y *= -1.;
+        vec2 v = texture2D(uVelocity, vUv).xy + force * dt; gl_FragColor = vec4(clamp(v, -1000., 1000.), 0., 1.); }`,
+    clear: `uniform sampler2D uTexture; uniform float value; void main(){ gl_FragColor = value * texture2D(uTexture, vUv); }`,
+    pressure: `uniform sampler2D uPressure, uDivergence;
+      void main(){ float L = texture2D(uPressure, vL).x, R = texture2D(uPressure, vR).x, T = texture2D(uPressure, vT).x, B = texture2D(uPressure, vB).x;
+        gl_FragColor = vec4((L + R + B + T - texture2D(uDivergence, vUv).x) * .25, 0., 0., 1.); }`,
+    gradient: `uniform sampler2D uPressure, uVelocity;
+      void main(){ float L = texture2D(uPressure, vL).x, R = texture2D(uPressure, vR).x, T = texture2D(uPressure, vT).x, B = texture2D(uPressure, vB).x;
+        gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0., 1.); }`,
+    display: `uniform sampler2D uTexture; uniform float opacity;
+      void main(){ vec3 c = texture2D(uTexture, vUv).rgb; float a = max(c.r, max(c.g, c.b));
+        vec3 hue = a > .0001 ? c / a : vec3(0.);
+        gl_FragColor = vec4(mix(hue, vec3(1.), .38), smoothstep(.02, 1., min(a * 2.2, 1.)) * opacity); }`
+  };
+  function compile(type, src){
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  const vs = compile(gl.VERTEX_SHADER, VERT);
+  function program(name){
+    const pr = gl.createProgram();
+    gl.attachShader(pr, vs);
+    gl.attachShader(pr, compile(gl.FRAGMENT_SHADER, (name === "advection" && !LINEAR ? "#define MANUAL\n" : "") + HEAD + FRAG[name]));
+    gl.bindAttribLocation(pr, 0, "aPosition"); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    const u = {}; const n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++){ const nm = gl.getActiveUniform(pr, i).name; u[nm] = gl.getUniformLocation(pr, nm); }
+    return { pr, u, use(){ gl.useProgram(pr); return u; } };
+  }
+  let P;
+  try { P = {}; Object.keys(FRAG).forEach(k => P[k] = program(k)); }
+  catch (e) { console.warn("Fluid effect disabled:", e); canvas.remove(); return; }
+
+  /* ----- full-screen quad ----- */
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(0);
+  function blit(target){
+    if (target){ gl.viewport(0, 0, target.w, target.h); gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo); }
+    else { gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+    gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+  }
+
+  /* ----- framebuffers ----- */
+  function fbo(w, h){
+    gl.activeTexture(gl.TEXTURE0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, FILTER); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, FILTER);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, TYPE, null);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    return { fbo: f, tex, w, h, tx: 1 / w, ty: 1 / h, attach(id){ gl.activeTexture(gl.TEXTURE0 + id); gl.bindTexture(gl.TEXTURE_2D, tex); return id; } };
+  }
+  function dbl(w, h){ let a = fbo(w, h), b = fbo(w, h); return { w, h, tx: 1 / w, ty: 1 / h, get read(){ return a; }, get write(){ return b; }, swap(){ [a, b] = [b, a]; } }; }
+  function res(r){ let ar = gl.drawingBufferWidth / gl.drawingBufferHeight; if (ar < 1) ar = 1 / ar;
+    const lo = Math.round(r), hi = Math.round(r * ar);
+    return gl.drawingBufferWidth > gl.drawingBufferHeight ? { w: hi, h: lo } : { w: lo, h: hi }; }
+  let dye, vel, div, curlF, prs;
+  function initFBOs(){ const s = res(CFG.SIM_RES), d = res(CFG.DYE_RES);
+    dye = dbl(d.w, d.h); vel = dbl(s.w, s.h); div = fbo(s.w, s.h); curlF = fbo(s.w, s.h); prs = dbl(s.w, s.h); }
+  function resize(){ const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; initFBOs(); } }
+  resize();
+
+  /* ----- simulation ----- */
+  function splat(x, y, dx, dy, color){
+    let u = P.splat.use();
+    gl.uniform1i(u.uTarget, vel.read.attach(0)); gl.uniform1f(u.aspectRatio, canvas.width / canvas.height);
+    gl.uniform2f(u.point, x, y); gl.uniform3f(u.color, dx, dy, 0);
+    let r = CFG.SPLAT_RADIUS / 100; if (canvas.width / canvas.height > 1) r *= canvas.width / canvas.height;
+    gl.uniform1f(u.radius, r); blit(vel.write); vel.swap();
+    gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform3f(u.color, color[0], color[1], color[2]); blit(dye.write); dye.swap();
+  }
+  function step(dt){
+    gl.disable(gl.BLEND);
+    let u = P.curl.use(); gl.uniform2f(u.texelSize, vel.tx, vel.ty); gl.uniform1i(u.uVelocity, vel.read.attach(0)); blit(curlF);
+    u = P.vorticity.use(); gl.uniform2f(u.texelSize, vel.tx, vel.ty); gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uCurl, curlF.attach(1));
+    gl.uniform1f(u.curl, CFG.CURL); gl.uniform1f(u.dt, dt); blit(vel.write); vel.swap();
+    u = P.divergence.use(); gl.uniform2f(u.texelSize, vel.tx, vel.ty); gl.uniform1i(u.uVelocity, vel.read.attach(0)); blit(div);
+    u = P.clear.use(); gl.uniform1i(u.uTexture, prs.read.attach(0)); gl.uniform1f(u.value, CFG.PRESSURE); blit(prs.write); prs.swap();
+    u = P.pressure.use(); gl.uniform2f(u.texelSize, vel.tx, vel.ty); gl.uniform1i(u.uDivergence, div.attach(0));
+    for (let i = 0; i < CFG.PRESSURE_ITERATIONS; i++){ gl.uniform1i(u.uPressure, prs.read.attach(1)); blit(prs.write); prs.swap(); }
+    u = P.gradient.use(); gl.uniform2f(u.texelSize, vel.tx, vel.ty); gl.uniform1i(u.uPressure, prs.read.attach(0)); gl.uniform1i(u.uVelocity, vel.read.attach(1)); blit(vel.write); vel.swap();
+    u = P.advection.use(); gl.uniform2f(u.texelSize, vel.tx, vel.ty); if (u.dyeTexelSize) gl.uniform2f(u.dyeTexelSize, vel.tx, vel.ty);
+    gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, vel.read.attach(0)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dissipation, CFG.VELOCITY_DISSIPATION); blit(vel.write); vel.swap();
+    if (u.dyeTexelSize) gl.uniform2f(u.dyeTexelSize, dye.tx, dye.ty);
+    gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, CFG.DENSITY_DISSIPATION); blit(dye.write); dye.swap();
+  }
+  function render(){
+    gl.clearColor(0, 0, 0, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.clear(gl.COLOR_BUFFER_BIT);
+    const u = P.display.use(); gl.uniform1i(u.uTexture, dye.read.attach(0)); gl.uniform1f(u.opacity, CFG.OPACITY); blit(null);
+  }
+
+  /* pastel rainbow that drifts over time */
+  let hue = Math.random();
+  function color(){
+    hue = (hue + 0.007) % 1;
+    const h = hue * 6, i = Math.floor(h), f = h - i, q = 1 - f;
+    const [r, g, b] = [[1, f, 0], [q, 1, 0], [0, 1, f], [0, q, 1], [f, 0, 1], [1, 0, q]][i % 6];
+    return [r * 0.12, g * 0.12, b * 0.12];
+  }
+
+  /* ----- pointer + loop (sleeps when nothing is moving) ----- */
+  let last = null, pending = [], running = false, lastInput = 0, prevT = performance.now();
+  function kick(){ lastInput = performance.now(); if (!running){ running = true; prevT = performance.now(); requestAnimationFrame(loop); } }
+  addEventListener("pointermove", e => {
+    const x = e.clientX / innerWidth, y = 1 - e.clientY / innerHeight;
+    if (last) pending.push([x, y, x - last[0], y - last[1]]);
+    last = [x, y]; kick();
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { last = null; });
+  addEventListener("resize", () => { resize(); kick(); });
+  function loop(now){
+    const dt = Math.min((now - prevT) / 1000, 0.05); prevT = now;
+    resize();
+    for (const [x, y, dx, dy] of pending.splice(0)){
+      const ar = canvas.width / canvas.height;
+      splat(x, y, dx * CFG.SPLAT_FORCE * (ar > 1 ? ar : 1), dy * CFG.SPLAT_FORCE * (ar < 1 ? 1 / ar : 1), color());
+    }
+    step(dt); render();
+    if (now - lastInput > 5500){ running = false; gl.clear(gl.COLOR_BUFFER_BIT); return; }
+    requestAnimationFrame(loop);
+  }
+
+  /* a gentle burst behind the avatar when the page opens */
+  setTimeout(() => {
+    for (let i = 0; i < 5; i++){
+      const a = Math.random() * Math.PI * 2;
+      pending.push([0.5 + Math.cos(a) * 0.04, 0.55 + Math.sin(a) * 0.06, Math.cos(a) * 0.012, Math.sin(a) * 0.012]);
+    }
+    kick();
+  }, 900);
+})();
+
+/* theme toggle */
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch(e){}
+$("themeBtn").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch(e){}
+});
+</script>
+</body>
+</html>
