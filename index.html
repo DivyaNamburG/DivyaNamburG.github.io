@@ -571,7 +571,7 @@ function intentOf(q){
   const s = q.toLowerCase(), t = (...w) => w.some(x => new RegExp("\\b" + x).test(s));
   if (/^\s*(hi|hey|hello|yo|hiya|good (morning|afternoon|evening))\b[\s!.?]*$/.test(s)) return "hello";
   if (t("fun", "hobby", "hobbies", "free time", "spare time", "weekend", "outside of work", "outside work", "interests", "pastime", "relax", "unwind")) return "fun";
-  if (t("why should", "hire you", "stand out", "unique", "where are you based", "based in", "where do you live", "located", "where are you from")) return "me";
+  if (t("why should", "hire you", "good fit", "right fit", "a fit", "qualif", "why you", "what makes you", "stand out", "unique", "where are you based", "based in", "where do you live", "located", "where are you from")) return "me";
   if (t("contact", "email", "reach", "linkedin", "get in touch", "phone", "looking for", "open to", "available", "job search", "opportunit", "relocat", "start date", "when can you start")) return "contact";
   if (t("strongest", "best at", "good at", "top skill", "main skill", "expert", "specialize", "specialise")) return "skills";
   if (t("yourself", "who are you", "about you", "introduce", "your background", "your story", "what do you do", "what are you", "your role", "your job", "for a living", "working on", "currently", "right now", "tell me more", "strength", "who is", "summar")) return "me";
