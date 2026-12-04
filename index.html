@@ -575,7 +575,7 @@ function intentOf(q){
   if (t("contact", "email", "reach", "linkedin", "get in touch", "phone", "looking for", "open to", "available", "job search", "opportunit", "relocat", "start date", "when can you start")) return "contact";
   if (t("strongest", "best at", "good at", "top skill", "main skill", "expert", "specialize", "specialise")) return "skills";
   if (t("yourself", "who are you", "about you", "introduce", "your background", "your story", "what do you do", "what are you", "your role", "your job", "for a living", "working on", "currently", "right now", "tell me more", "strength", "who is", "summar")) return "me";
-  if (t("education", "degree", "study", "studied", "gpa", "university", "college", "master", "bachelor")) return "education";
+  if (t("education", "degree", "study", "studied", "gpa", "university", "college", "master", "bachelor", "graduat", "when do you finish", "school")) return "education";
   if (t("project", "built", "build", "made", "portfolio")) return "projects";
   if (t("skill", "stack", "tech", "tools", "language", "framework")) return "skills";
   if (t("experience", "work", "job", "career", "compan", "employ")) return "experience";
@@ -743,6 +743,7 @@ const SUGGEST = `<div class="suggest">${["me", "projects", "experience", "skills
 function markActive(view){ document.querySelectorAll("#quick2 button").forEach(b => b.classList.toggle("on", !!view && b.dataset.view === view)); }
 function setBusy(on){ busy = on; $("send").disabled = $("send2").disabled = on; $("miniAvatar").classList.toggle("talking", on); }
 
+let lastAIError = "";
 async function callAI(q){
   if (!SITE.chatEndpoint) return null;
   try {
@@ -750,10 +751,16 @@ async function callAI(q){
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: convo.slice(-6), context: buildContext(q) })
     });
-    const data = await r.json();
-    if (!r.ok || !data.answer) throw new Error(data.error || r.status);
+    const raw = await r.text();
+    let data; try { data = JSON.parse(raw); } catch { throw new Error(`the Worker replied with "${raw.slice(0, 40)}" instead of an answer. Paste worker.js into it and deploy again`); }
+    if (!r.ok || !data.answer) throw new Error(data.error || "error " + r.status);
+    lastAIError = "";
     return data.answer;
-  } catch (e) { console.warn("AI backend unavailable, using built-in answer:", e); return null; }
+  } catch (e) {
+    lastAIError = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(lastAIError)) lastAIError = "couldn't reach the AI server (if you're viewing this outside divyanamburg.github.io, that's expected)";
+    console.warn("AI backend unavailable, using built-in answer:", e); return null;
+  }
 }
 
 /* open a card view; with a question it plays like a chat turn */
@@ -805,7 +812,7 @@ async function ask(q){
   if (!answer) { await sleep(500); answer = localAnswer(q); }
   convo.push({ role: "assistant", content: answer });
   const extra = (!viaAI && answer === UNKNOWN ? SUGGEST : "") +
-    (SITE.chatEndpoint && !viaAI ? `<span class="via">The AI is offline right now, so this answer comes straight from my site.</span>` : "");
+    (SITE.chatEndpoint && !viaAI ? `<span class="via">The AI is offline right now, so this answer comes straight from my site.${lastAIError ? ` (Reason: ${esc(lastAIError)})` : ""}</span>` : "");
   show(asked(q) + `<div class="reply">${md(answer)}${extra}</div>`, true);
   setBusy(false); $("q2").focus({ preventScroll: true });
 }
