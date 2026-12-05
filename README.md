@@ -12,7 +12,7 @@ An interactive portfolio you can talk to. Instead of scrolling through sections,
 - **Rich answer cards.** Quick questions (Me, Projects, Experience, Skills, Fun, Contact) show visual cards, with an AI-written answer underneath.
 - **Graceful fallback.** If the AI is unavailable, a built-in intent router and keyword retriever still answer common questions from the same content.
 - **Model fallback.** The backend tries several Groq models in order and uses the first one the account can access.
-- **Interactive design.** WebGL fluid-simulation cursor effect, word-by-word answer reveal, light and dark themes, responsive down to phone screens, and support for "reduce motion".
+- **Interactive design.** WebGL fluid-simulation cursor effect, word-by-word answer reveal, touch support on phones, responsive down to phone screens, and support for "reduce motion".
 - **Shareable questions.** Links like `?query=Projects` open straight into a specific answer.
 
 ## How it works
