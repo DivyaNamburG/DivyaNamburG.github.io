@@ -393,6 +393,20 @@ const SITE = {
 
   projects: [
     {
+      title: "Omission Auditor: Grounded LLM Pipeline for Clinical Note Error Detection",
+      short: "Omission Auditor",
+      category: "LLM Pipeline",
+      summary: "My M.S. capstone: a three-stage system that checks clinical notes against the visit transcript and flags facts that are missing or in the wrong section.",
+      bullets: [
+        "Built a three-stage LLM pipeline (Python, Gemini/Groq) that audits clinical notes against visit transcripts for missing and misplaced facts, with code verifying every model quote so it cannot invent facts.",
+        "Kept all flag decisions in code (regex sectioner, scikit-learn classifier at 85.7% accuracy, two frozen rules); offline on OmissionBench, caught 5 of 56 restatement errors at <3% false alarms vs 0 of 57 for the published pipeline.",
+        "Built a Flask demo that shows every stage, the color-coded note and a verification log, with a 23-test pytest suite."
+      ],
+      tags: ["Python", "LLMs", "Gemini", "Groq", "scikit-learn", "rapidfuzz", "Flask", "Evaluation"],
+      repo: "",   // paste https://github.com/DivyaNamburG/omission-auditor once the repo is public
+      demo: ""
+    },
+    {
       title: "AutoRAG: Conversational AI Analytics Platform",
       short: "AutoRAG",              // big name on the project card
       category: "AI Platform",       // small label above it
@@ -564,7 +578,10 @@ const GENERIC = new Set("experience experiences work worked working job jobs pro
 const near = (w, t) => w === t || (t.length > 3 && w.startsWith(t)) || (t.length > 5 && w.length > 5 && w.slice(0, 6) === t.slice(0, 6)) || (t.endsWith("s") && t.length > 3 && w === t.slice(0, -1));
 function topicHits(q){
   const terms = tok(q).filter(t => !GENERIC.has(t));
-  return CHUNKS.map(c => ({ c, s: terms.filter(t => tok(c.title + " " + c.text).some(w => near(w, t))).length }))
+  const docs = CHUNKS.map(c => tok(c.title + " " + c.text));
+  const weight = t => { const df = docs.filter(d => d.some(w => near(w, t))).length; return df ? Math.log(1 + CHUNKS.length / df) : 0; };
+  const w = Object.fromEntries(terms.map(t => [t, weight(t)]));
+  return CHUNKS.map((c, i) => ({ c, s: terms.filter(t => docs[i].some(x => near(x, t))).reduce((a, t) => a + w[t], 0) }))
     .filter(h => h.s > 0).map(h => ({ ...h, s: h.s - (h.c.title === "About" ? 0.5 : 0) })).sort((a,b) => b.s - a.s).slice(0, 3);
 }
 const brief = t => { const m = t.match(/^(.{40,230}?[.!?])(\s|$)/); return m ? m[1] : (t.length > 230 ? t.slice(0, 227) + "…" : t); };
@@ -572,7 +589,7 @@ function localAnswer(q){
   const s = q.toLowerCase();
   const has = (...w) => w.some(x => s.includes(x));
   const specific = topicHits(q);
-  if (specific.length && !has("contact","email","yourself","about you")) return "Here's what's relevant from my background:\n" + specific.map(h => `- **${h.c.title.replace(/^\w+: /,"").replace(/ \((\w{3} \d{4}[^,]*), [^)]*\)$/, " ($1)")}**: ${brief(h.c.text)}`).join("\n");
+  if (specific.length && !/\b(contact|email|yourself|about you)\b/.test(s)) return "Here's what's relevant from my background:\n" + specific.map(h => `- **${h.c.title.replace(/^\w+: /,"").replace(/ \((\w{3} \d{4}[^,]*), [^)]*\)$/, " ($1)")}**: ${brief(h.c.text)}`).join("\n");
   if (has("contact","email","reach","hire","linkedin")) return `You can email me at [${SITE.email}](mailto:${SITE.email}), or find me on [LinkedIn](${SITE.linkedin}) and [GitHub](${SITE.github}). ${SITE.openTo}`;
   if (has("project","built","build")) return "Here's what I've built:\n" + SITE.projects.map(p => `- **${p.title}**: ${p.summary}`).join("\n") + "\n\nTap [Projects](#projects) to see the project cards.";
   if (has("experience","work","worked","job","career","company")) return "Where I've worked:\n" + SITE.experience.map(j => `- **${j.role}**, ${j.org.split(" (")[0]} (${j.dates})`).join("\n");
@@ -586,6 +603,7 @@ const UNKNOWN = `I don't have that on my site yet. You can ask about my projects
 function intentOf(q){
   const s = q.toLowerCase(), t = (...w) => w.some(x => new RegExp("\\b" + x).test(s));
   if (/^\s*(hi|hey|hello|yo|hiya|good (morning|afternoon|evening))\b[\s!.?]*$/.test(s)) return "hello";
+  if (t("capstone", "thesis", "omission", "clinical", "autorag", "trading")) return null;
   if (t("fun", "hobby", "hobbies", "free time", "spare time", "weekend", "outside of work", "outside work", "interests", "pastime", "relax", "unwind")) return "fun";
   if (t("why should", "hire you", "good fit", "right fit", "a fit", "qualif", "why you", "what makes you", "stand out", "unique", "where are you based", "based in", "where do you live", "located", "where are you from")) return "me";
   if (t("contact", "email", "reach", "linkedin", "get in touch", "phone", "looking for", "open to", "available", "job search", "opportunit", "relocat", "start date", "when can you start")) return "contact";
